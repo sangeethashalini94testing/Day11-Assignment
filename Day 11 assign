@@ -1,0 +1,86 @@
+1. Why we cannot automate CAPTCHA using selenium?
+
+1) CAPTCHA is designed to block bots
+     Its entire purpose is to detect and reject automated tools like Selenium.
+
+2)No human eyes, no human brain
+    Image CAPTCHAs require visual understanding — Selenium sees raw HTML, not images.
+
+3)reCAPTCHA v3 tracks browser behaviour
+    Google's invisible reCAPTCHA scores mouse movement, typing rhythm — bots fail silently.
+
+4)Selenium is easily fingerprinted
+   Sites detect webdriver flags (navigator.webdriver = true) that Selenium leaves behind.
+
+5) Audio CAPTCHAs need speech recognition
+  Selenium has no built-in audio processing to interpret spoken CAPTCHA challenges.
+
+6) CAPTCHAs live inside iframes
+Many CAPTCHAs render in cross-origin iframes, which Selenium cannot fully interact with.
+
+2: Write a program to open Opera browser .
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.opera.OperaDriver;
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+public class OpenOperaBrowser {
+
+    public static void main(String[] args) {
+
+        // Step 1: Automatically set up the OperaDriver
+        WebDriverManager.operadriver().setup();
+
+       // Step 2: Create an Opera browser instance
+        WebDriver driver = new OperaDriver();
+
+        // Step 3: Open a website in Opera
+        driver.get("https://www.google.com");
+
+        // Step 4: Print the title of the page
+        System.out.println("Page Title: " + driver.getTitle());
+
+        // Step 5: Close the browser
+        driver.quit();
+
+    }
+}
+
+3) What is the difference between driver.quit() and driver.close().
+
+  In Selenium WebDriver, driver.close() and driver.quit() are used to close the browser, but they work differently:
+  
+   1) driver.quit()
+
+   It closes all browser windows and tabs opened during the test
+   It ends the WebDriver session completely
+   It releases all resources (memory, drivers, processes)
+
+2) driver.close() in Selenium WebDriver:
+
+  Closes only the current browser window/tab
+  Other opened tabs/windows will not be closed
+  The WebDriver session continues running
+
+driver.close() = Close one tab, not the whole browser
+close() → closes one window
+quit() → closes everything (full cleanup)
+
+ 4: Explain about WebDriver driver = new ChromeDriver(). Why we assign the Object of chrome driver to webdriver reference? 
+
+   WebDriver driver = new ChromeDriver();
+
+WebDriver → It is an interface (a reference type).
+ChromeDriver → It is a class that implements WebDriver.
+We are creating an object of ChromeDriver and storing it in a WebDriver reference.
+
+Why do we assign ChromeDriver object to WebDriver reference?
+
+   We use only common methods like get(), click(), close()
+   No need to worry about browser-specific details
+
+  You can easily change browser without changing much code:
+   WebDriver driver = new FirefoxDriver();
+   WebDriver driver = new EdgeDriver();
+  Makes your automation code reusable and easy to maintain
+
